@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>古人对话 RAG 系统</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <!-- 左侧视频面板 -->
+      <div class="panel left-panel">
+        <header>
+          <h1>古人智语</h1>
+        </header>
+        <main>
+          <video id="ancientScholarVideo" muted preload="auto">
+            <source src="/video" type="video/mp4" />
+            您的浏览器不支持视频播放。
+          </video>
+          <p class="description">与这位古代学者进行对话，探索古籍智慧。</p>
+        </main>
+      </div>
+
+      <!-- 右侧交互面板 -->
+      <div class="panel right-panel">
+        <div class="interaction-area">
+          <div class="input-group">
+            <h2>提问</h2>
+            <div class="textarea-wrapper">
+              <textarea
+                id="questionInput"
+                placeholder="例如：龚自珍对旧事物和开拓创新的看法是什么？"
+                rows="3"
+              ></textarea>
+              <button id="submitBtn" title="发送问题">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  width="20"
+                  height="20"
+                >
+                  <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2 .01 7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="output-group">
+            <h2>回答</h2>
+            <textarea id="answerOutput" readonly rows="7"></textarea>
+          </div>
+
+          <div class="context-group">
+            <h2 id="toggleContext">
+              检索上下文信息
+              <span class="arrow">▼</span>
+            </h2>
+            <div id="contextDetails" class="context-details">
+              <pre id="contextOutput"></pre>
+            </div>
+          </div>
+        </div>
+
+        <div id="loadingIndicator" class="loading-indicator">
+          <div class="spinner"></div>
+          <span>正在思考中...</span>
+        </div>
+      </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

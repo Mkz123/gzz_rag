@@ -1,0 +1,71 @@
+# 项目简介
+
+本项目是一个基于龚自珍文选构建的知识库与智能问答系统，集成了文本处理、向量数据库、检索增强生成 (RAG) 和语音合成功能，可实现对龚自珍思想的智能查询与语音交互。
+
+## 核心功能
+
+- 龚自珍文选文本解析与结构化处理
+- 基于向量数据库的知识存储与高效检索
+- 结合检索增强生成 (RAG) 的智能问答
+- 文本到语音 (TTS) 转换，支持答案语音输出
+
+## 环境要求
+
+- Python 3.8+
+- 依赖库：`flask`, `flask-cors`, `chromadb`, `openai`, `pandas`, `dashscope`, `pywin32`（Windows 系统）
+
+## 安装步骤
+
+1. 克隆项目代码库
+   ```bash
+   git clone <仓库地址>
+   cd <项目目录>
+   ```
+2. 安装依赖库
+   pip install -r requirements.txt
+
+3. 配置 API 密钥
+   export SILICONFLOW_API_KEY="你的 SiliconFlow API 密钥"
+   export DASHSCOPE_API_KEY="你的 DashScope API 密钥"
+
+# 使用方法
+
+# 将 Word 文档转换为 TXT（Windows 系统）
+
+python convert2txt.py
+
+# 文本分块处理
+
+python txt2chunk.py
+
+# 提取结构化信息
+
+python txt2json.py
+
+# 准备向量数据库输入数据
+
+python prepare_data.py
+
+# 构建向量数据库
+
+python emb_search.py
+
+# 启动服务
+
+    python app.py
+
+# 访问系统
+
+    打开浏览器，访问 http://localhost:5000 即可使用问答系统
+
+# 项目结构
+
+- convert2txt.py: 将 Word 文档转换为 TXT 格式
+- txt2chunk.py: 文本分块处理
+- txt2json.py: 提取文本中的结构化信息
+- prepare_data.py: 数据清洗与格式转换
+- emb_search.py: 构建向量数据库
+- rag_query.py: 实现检索增强生成功能
+- tts.py: 文本到语音转换
+- app.py: Flask 服务主程序
+- test.py: 系统功能测试

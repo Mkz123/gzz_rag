@@ -1,0 +1,242 @@
+/* --- 全局和基础样式 --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f2f5;
+    color: #333;
+    padding: 20px;
+}
+
+/* --- 主容器 (核心修改点 1) --- */
+.container {
+    display: flex;
+    width: 100%;
+    max-width: 1400px; /* 从 1200px 增大到 1400px，让容器更宽 */
+    height: 90vh;
+    max-height: 900px; /* 从 800px 增大到 900px，让容器更高 */
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+/* --- 左右面板布局 --- */
+.panel {
+    flex: 1 1 50%;
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    overflow-y: auto;
+}
+
+.left-panel {
+    background-color: #f8f9fa;
+    border-right: 1px solid #dee2e6;
+    align-items: center;
+    text-align: center;
+}
+
+.right-panel {
+    position: relative;
+}
+
+/* --- 左侧面板内容 --- */
+.left-panel header {
+    margin-bottom: 24px;
+}
+
+.left-panel h1 {
+    font-size: 2em;
+    color: #212529;
+}
+
+.left-panel main {
+    width: 100%;
+}
+
+.left-panel video {
+    width: 100%;
+    border-radius: 12px;
+    background-color: #e9ecef;
+    margin-bottom: 16px;
+}
+
+.left-panel .description {
+    font-size: 1.1em;
+    color: #6c757d;
+    line-height: 1.6;
+}
+
+/* --- 右侧面板内容 --- */
+.interaction-area {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    height: 100%;
+}
+
+h2 {
+    font-size: 1.2em;
+    color: #495057;
+    margin-bottom: 12px;
+}
+
+/* 输入区域 */
+.input-group .textarea-wrapper {
+    position: relative;
+}
+
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    font-size: 1em;
+    resize: vertical;
+    transition: border-color 0.2s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+#submitBtn {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#submitBtn:hover {
+    background-color: #0056b3;
+}
+
+#submitBtn:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+/* 输出区域 */
+#answerOutput {
+    background-color: #f8f9fa;
+    height: 100%;
+    flex-grow: 1;
+}
+
+/* 上下文区域 */
+.context-group h2 {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    user-select: none;
+}
+
+.context-group .arrow {
+    display: inline-block;
+    margin-left: 8px;
+    transition: transform 0.3s;
+}
+
+/* --- 上下文详情框 (核心修改点 2) --- */
+.context-details {
+    max-height: 0;
+    overflow-y: auto; /* 从 hidden 改为 auto，允许在需要时出现垂直滚动条 */
+    transition: max-height 0.4s ease-out;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.context-details.expanded {
+    max-height: 300px; /* 展开后的最大高度，超出部分会滚动 */
+}
+
+.context-group .arrow.expanded {
+    transform: rotate(180deg);
+}
+
+#contextOutput {
+    padding: 16px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 0.9em;
+    line-height: 1.6;
+    color: #495057;
+}
+
+/* 加载指示器 */
+.loading-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    font-size: 1.1em;
+    color: #495057;
+}
+
+.loading-indicator.active {
+    display: flex;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #007bff;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 16px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* --- 响应式设计 --- */
+@media (max-width: 900px) {
+    body {
+        padding: 0;
+    }
+    .container {
+        flex-direction: column;
+        height: 100vh;
+        max-height: none;
+        border-radius: 0;
+    }
+    .panel {
+        flex-basis: 50%;
+    }
+    .left-panel {
+        border-right: none;
+        border-bottom: 1px solid #dee2e6;
+    }
+}
